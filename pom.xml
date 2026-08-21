@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>vulnerable-springboot-demo</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>vulnerable-springboot-demo</name>
+    <description>Deliberately vulnerable Spring Boot app for testing automated CVE remediation - see README.md</description>
+
+    <properties>
+        <java.version>11</java.version>
+
+        <!-- Deliberately outdated, CVE-affected versions - see README.md for details.
+             Expressed as properties (not inline) on purpose - this is the same
+             property-referenced version pattern manifest_bump.py already handles. -->
+        <jackson.version>2.9.8</jackson.version>
+        <commons-text.version>1.6</commons-text.version>
+        <snakeyaml.version>1.26</snakeyaml.version>
+        <log4j.version>1.2.17</log4j.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- CVE-2019-12384, CVE-2019-14540, CVE-2019-16942 (polymorphic deserialization gadget chains) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- CVE-2022-42889 "Text4Shell" - RCE via StringSubstitutor script/dns/url interpolators -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-text</artifactId>
+            <version>${commons-text.version}</version>
+        </dependency>
+
+        <!-- CVE-2022-1471 - unsafe deserialization via Yaml.load() allowing RCE -->
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+            <version>${snakeyaml.version}</version>
+        </dependency>
+
+        <!-- log4j 1.x is EOL and CVE-affected (CVE-2019-17571 SocketServer deserialization RCE,
+             CVE-2022-23305 JDBCAppender SQL injection, CVE-2021-4104 JMSAppender).
+             The real fix is migrating to log4j2 - package names change entirely
+             (org.apache.log4j.* -> org.apache.logging.log4j.*), so a naive version
+             bump alone will NOT compile. This is the intentional test case for the
+             fix-and-verify retry loop, not an oversight. -->
+        <dependency>
+            <groupId>log4j</groupId>
+            <artifactId>log4j</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
