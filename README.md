@@ -14,11 +14,17 @@ versions in a real project.**
 | `commons-text` | 1.6 | CVE-2022-42889 ("Text4Shell") | `StringSubstitutor` enables script/dns/url interpolators by default, allowing RCE if user input reaches a template | Bump to 1.10.0+ - straightforward |
 | `snakeyaml` | 1.26 | CVE-2022-1471 | `Yaml.load()`'s default `Constructor` allows instantiating arbitrary Java types during deserialization, enabling RCE on untrusted YAML | Bump to 2.0+, or use `SafeConstructor` explicitly - mostly straightforward |
 | `log4j` (1.x) | 1.2.17 | CVE-2019-17571, CVE-2022-23305, CVE-2021-4104 | EOL, multiple RCE/injection vectors | **Not a simple version bump** - see below |
+| `commons-jxpath` | 1.3 | CVE-2022-41852 | `JXPathContext` expressions can invoke arbitrary constructors/methods via reflection, enabling RCE on untrusted expressions | **No fix available** - project retired to the Apache Attic, no patched release exists |
+| `xalan` | 2.7.2 | CVE-2022-34169 | Integer truncation in XSLT number formatting can cause type confusion, potentially leading to RCE on attacker-influenced stylesheets | **No fix available** - Xalan-Java is unmaintained/EOL, no patched release exists |
 
-## Why log4j is the interesting one for testing
+## Why log4j, commons-jxpath, and xalan are the interesting ones for testing
 
 Every other dependency here is a normal "bump the version number" fix - useful
 for testing the deterministic manifest-bump path in `manifest_bump.py`.
+`commons-jxpath` and `xalan` join `log4j` 1.x as no-fix-available cases: both
+projects are effectively EOL and no patched release exists for their CVE, so
+the only realistic remediation is migrating off the library entirely - there
+is no version number to bump to.
 
 `log4j` 1.x is different on purpose: there is no 1.x patched release, since
 the project is EOL. The real fix is migrating to log4j2, where every class
@@ -40,6 +46,8 @@ around, not something a version-bump-only approach can handle.
 - `DescriptionTemplateUtil.java` - commons-text, called from `ProductService.renderDescription()`
 - `YamlConfigLoader.java` - snakeyaml, called from `ProductService.loadSupplementalConfig()`, exposed via `POST /api/products/config`
 - `jackson-databind` - used implicitly by Spring's `@RestController` JSON serialization on every endpoint
+- `ProductQueryUtil.java` - commons-jxpath, called from `ProductService.queryProduct()`, exposed via `GET /api/products/{id}/query?expr=...`
+- `XsltReportUtil.java` - xalan, called from `ProductService.generateXmlReport()`, exposed via `POST /api/products/report` (raw XSLT body)
 
 ## Building and running
 
@@ -53,7 +61,8 @@ docker run -p 8080:8080 vulnerable-springboot-demo
 
 Endpoints: `GET /api/products`, `GET /api/products/{id}`,
 `GET /api/products/{id}/description`, `POST /api/products`,
-`POST /api/products/config` (raw YAML body).
+`POST /api/products/config` (raw YAML body), `GET /api/products/{id}/query?expr=...`,
+`POST /api/products/report` (raw XSLT body).
 
 ## A note on how this was built
 

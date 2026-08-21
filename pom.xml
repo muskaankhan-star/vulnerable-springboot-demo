@@ -27,6 +27,8 @@
         <commons-text.version>1.6</commons-text.version>
         <snakeyaml.version>1.26</snakeyaml.version>
         <log4j.version>1.2.17</log4j.version>
+        <commons-jxpath.version>1.3</commons-jxpath.version>
+        <xalan.version>2.7.2</xalan.version>
     </properties>
 
     <dependencies>
@@ -66,6 +68,29 @@
             <groupId>log4j</groupId>
             <artifactId>log4j</artifactId>
             <version>${log4j.version}</version>
+        </dependency>
+
+        <!-- CVE-2022-41852 - JXPathContext evaluates attacker-controlled expressions that can
+             invoke arbitrary constructors/methods via reflection, leading to RCE.
+             Apache Commons JXPath was retired to the Apache Attic in 2022 with this CVE still
+             open - there is no patched 1.x (or any) release. Like log4j 1.x, this is a
+             no-fix-available case: the realistic remediation is migrating off the library
+             entirely, not bumping a version. -->
+        <dependency>
+            <groupId>commons-jxpath</groupId>
+            <artifactId>commons-jxpath</artifactId>
+            <version>${commons-jxpath.version}</version>
+        </dependency>
+
+        <!-- CVE-2022-34169 - integer truncation bug in Xalan-J's XSLT number formatting that can
+             lead to type confusion and arbitrary code execution when processing an
+             attacker-influenced stylesheet. Xalan-Java is unmaintained/EOL and Apache has stated
+             no fix is planned, so - same as log4j 1.x and commons-jxpath above - there is no
+             recommended version to bump to. -->
+        <dependency>
+            <groupId>xalan</groupId>
+            <artifactId>xalan</artifactId>
+            <version>${xalan.version}</version>
         </dependency>
 
         <dependency>

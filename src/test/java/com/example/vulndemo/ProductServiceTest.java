@@ -30,4 +30,23 @@ class ProductServiceTest {
         Product created = service.add("Tea", "Warm ${name}, $${price}", 3.0);
         assertEquals(created, service.getById(created.getId()));
     }
+
+    @Test
+    void queryProductEvaluatesExpressionAgainstProduct() {
+        ProductService service = new ProductService();
+        Product coffee = service.getAllProducts().get(0);
+        Object result = service.queryProduct(coffee.getId(), "name");
+        assertEquals("Coffee", result);
+    }
+
+    @Test
+    void generateXmlReportAppliesXsltToProducts() throws Exception {
+        ProductService service = new ProductService();
+        String identityStylesheet =
+                "<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">"
+                        + "<xsl:template match=\"/\"><xsl:copy-of select=\".\"/></xsl:template>"
+                        + "</xsl:stylesheet>";
+        String report = service.generateXmlReport(identityStylesheet);
+        assertTrue(report.contains("Coffee"));
+    }
 }

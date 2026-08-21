@@ -42,4 +42,14 @@ public class ProductController {
     public Map<String, Object> loadConfig(@RequestBody String yamlBody) {
         return productService.loadSupplementalConfig(yamlBody);
     }
+
+    @GetMapping("/{id}/query")
+    public Object queryProduct(@PathVariable Long id, @RequestParam String expr) {
+        return productService.queryProduct(id, expr);
+    }
+
+    @PostMapping("/report")
+    public String generateReport(@RequestBody String xslt) throws Exception {
+        return productService.generateXmlReport(xslt);
+    }
 }

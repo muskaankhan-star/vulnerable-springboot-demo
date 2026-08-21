@@ -3,6 +3,8 @@ package com.example.vulndemo.service;
 import com.example.vulndemo.model.Product;
 import com.example.vulndemo.util.DescriptionTemplateUtil;
 import com.example.vulndemo.util.LegacyAuditLogger;
+import com.example.vulndemo.util.ProductQueryUtil;
+import com.example.vulndemo.util.XsltReportUtil;
 import com.example.vulndemo.util.YamlConfigLoader;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +23,8 @@ public class ProductService {
     private final DescriptionTemplateUtil templateUtil = new DescriptionTemplateUtil();
     private final LegacyAuditLogger auditLogger = new LegacyAuditLogger();
     private final YamlConfigLoader yamlConfigLoader = new YamlConfigLoader();
+    private final ProductQueryUtil queryUtil = new ProductQueryUtil();
+    private final XsltReportUtil xsltReportUtil = new XsltReportUtil();
 
     public ProductService() {
         seedSampleProducts();
@@ -59,5 +63,23 @@ public class ProductService {
 
     public Map<String, Object> loadSupplementalConfig(String yamlContent) {
         return yamlConfigLoader.loadConfig(yamlContent);
+    }
+
+    public Object queryProduct(Long id, String expression) {
+        Product product = getById(id);
+        return product != null ? queryUtil.evaluate(product, expression) : null;
+    }
+
+    public String generateXmlReport(String xslt) throws Exception {
+        StringBuilder xml = new StringBuilder("<products>");
+        for (Product product : products) {
+            xml.append("<product>")
+                    .append("<id>").append(product.getId()).append("</id>")
+                    .append("<name>").append(product.getName()).append("</name>")
+                    .append("<price>").append(product.getPrice()).append("</price>")
+                    .append("</product>");
+        }
+        xml.append("</products>");
+        return xsltReportUtil.transform(xml.toString(), xslt);
     }
 }
