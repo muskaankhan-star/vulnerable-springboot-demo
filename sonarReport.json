@@ -1,0 +1,135 @@
+{
+  "project": "vulnerable-springboot-demo",
+  "branch": "feature-xyz",
+  "risks": [
+    {
+      "key": "AY5f1a2b3c4d5e6f7g8h",
+      "riskType": "VULNERABILITY",
+      "title": "Deserialization gadget chain in jackson-databind",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "cve": "CVE-2019-12384",
+      "cwe": ["CWE-502"],
+      "cvssScore": 8.1,
+      "packageManager": "MAVEN",
+      "dependency": {
+        "name": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.9.8",
+        "type": "DIRECT",
+        "scope": "PRODUCTION"
+      },
+      "fix": {
+        "classification": "COMPLETE_FIX",
+        "recommendedVersion": "2.9.10.8"
+      }
+    },
+    {
+      "key": "BZ6g2b3c4d5e6f7g8h9i",
+      "riskType": "VULNERABILITY",
+      "title": "RCE via StringSubstitutor interpolators (Text4Shell)",
+      "severity": "BLOCKER",
+      "status": "OPEN",
+      "cve": "CVE-2022-42889",
+      "cwe": ["CWE-917"],
+      "cvssScore": 9.8,
+      "packageManager": "MAVEN",
+      "dependency": {
+        "name": "org.apache.commons:commons-text",
+        "version": "1.6",
+        "type": "DIRECT",
+        "scope": "PRODUCTION"
+      },
+      "fix": {
+        "classification": "COMPLETE_FIX",
+        "recommendedVersion": "1.10.0"
+      }
+    },
+    {
+      "key": "CA7h3c4d5e6f7g8h9i0j",
+      "riskType": "VULNERABILITY",
+      "title": "Unsafe deserialization via default Constructor in Yaml.load()",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "cve": "CVE-2022-1471",
+      "cwe": ["CWE-502"],
+      "cvssScore": 8.4,
+      "packageManager": "MAVEN",
+      "dependency": {
+        "name": "org.yaml:snakeyaml",
+        "version": "1.26",
+        "type": "DIRECT",
+        "scope": "PRODUCTION"
+      },
+      "fix": {
+        "classification": "COMPLETE_FIX",
+        "recommendedVersion": "2.0"
+      }
+    },
+    {
+      "key": "DB8i4d5e6f7g8h9i0j1k",
+      "riskType": "VULNERABILITY",
+      "title": "Deserialization of untrusted data in SocketServer",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "cve": "CVE-2019-17571",
+      "cwe": ["CWE-502"],
+      "cvssScore": 9.8,
+      "packageManager": "MAVEN",
+      "dependency": {
+        "name": "log4j:log4j",
+        "version": "1.2.17",
+        "type": "DIRECT",
+        "scope": "PRODUCTION"
+      },
+      "fix": {
+        "classification": "AFFECTED_VERSION",
+        "recommendedVersion": null,
+        "note": "log4j 1.x is EOL - no patched 1.x release exists. Migration to log4j2 required."
+      }
+    },
+    {
+      "key": "EC9j5e6f7g8h9i0j1k2l",
+      "riskType": "VULNERABILITY",
+      "title": "RCE via arbitrary constructor/method invocation in JXPathContext expressions",
+      "severity": "BLOCKER",
+      "status": "OPEN",
+      "cve": "CVE-2022-41852",
+      "cwe": ["CWE-94"],
+      "cvssScore": 9.8,
+      "packageManager": "MAVEN",
+      "dependency": {
+        "name": "commons-jxpath:commons-jxpath",
+        "version": "1.3",
+        "type": "DIRECT",
+        "scope": "PRODUCTION"
+      },
+      "fix": {
+        "classification": "AFFECTED_VERSION",
+        "recommendedVersion": null,
+        "note": "Apache Commons JXPath was retired to the Apache Attic in 2022 with this CVE still open - no patched release exists for any version. Migration off the library required."
+      }
+    },
+    {
+      "key": "FD0k6f7g8h9i0j1k2l3m",
+      "riskType": "VULNERABILITY",
+      "title": "Integer truncation leading to RCE in Xalan-J XSLT number formatting",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "cve": "CVE-2022-34169",
+      "cwe": ["CWE-190"],
+      "cvssScore": 7.5,
+      "packageManager": "MAVEN",
+      "dependency": {
+        "name": "xalan:xalan",
+        "version": "2.7.2",
+        "type": "DIRECT",
+        "scope": "PRODUCTION"
+      },
+      "fix": {
+        "classification": "AFFECTED_VERSION",
+        "recommendedVersion": null,
+        "note": "Xalan-Java is unmaintained/EOL - Apache has not released a fix for this CVE in any 2.7.x version. Migration to another XSLT engine required."
+      }
+    }
+  ]
+}
