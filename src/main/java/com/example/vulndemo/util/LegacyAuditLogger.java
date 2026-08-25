@@ -1,6 +1,7 @@
 package com.example.vulndemo.util;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Deliberately uses log4j 1.x (org.apache.log4j.*), not SLF4J/Logback which
@@ -17,7 +18,7 @@ import org.apache.log4j.Logger;
  */
 public class LegacyAuditLogger {
 
-    private static final Logger logger = Logger.getLogger(LegacyAuditLogger.class);
+    private static final Logger logger = LogManager.getLogger(LegacyAuditLogger.class);
 
     public void logProductAccess(Long productId) {
         logger.info("Product accessed: id=" + productId);

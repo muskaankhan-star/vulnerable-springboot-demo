@@ -1,7 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version='1.0' encoding='UTF-8'?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -23,10 +21,10 @@
         <!-- Deliberately outdated, CVE-affected versions - see README.md for details.
              Expressed as properties (not inline) on purpose - this is the same
              property-referenced version pattern manifest_bump.py already handles. -->
-        <jackson.version>2.9.8</jackson.version>
-        <commons-text.version>1.6</commons-text.version>
-        <snakeyaml.version>1.26</snakeyaml.version>
-        <log4j.version>1.2.17</log4j.version>
+        <jackson.version>2.9.10.8</jackson.version>
+        <commons-text.version>1.10.0</commons-text.version>
+        <snakeyaml.version>2.0</snakeyaml.version>
+        <log4j.version>2.20.0</log4j.version>
     </properties>
 
     <dependencies>
@@ -63,8 +61,8 @@
              bump alone will NOT compile. This is the intentional test case for the
              fix-and-verify retry loop, not an oversight. -->
         <dependency>
-            <groupId>log4j</groupId>
-            <artifactId>log4j</artifactId>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
             <version>${log4j.version}</version>
         </dependency>
 
